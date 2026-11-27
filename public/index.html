@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1713">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>ქულა – ლაივ სკორები</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4ef;--card:#fff;--ink:#16233b;--mut:#6b7587;--line:#e2e6dd;--acc:#1f7a4d;--live:#e5482b;--bar:#16233b;--bar2:#cfd6c8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#17211b;--ink:#e8efe6;--mut:#8d9a90;--line:#25322a;--acc:#4fc58a;--live:#ff6a4d;--bar:#4fc58a;--bar2:#2a372f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#17211b;--ink:#e8efe6;--mut:#8d9a90;--line:#25322a;--acc:#4fc58a;--live:#ff6a4d;--bar:#4fc58a;--bar2:#2a372f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "Noto Sans Georgian",system-ui,sans-serif;max-width:560px;margin:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:14px 16px 0}
+h1{font-size:22px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h1 i{width:10px;height:10px;border-radius:50%;background:var(--live);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){h1 i{animation:none}}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:600 14px inherit;font-family:inherit;padding:10px 4px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding:12px 12px 40px}
+.lg{background:var(--card);border-radius:14px;margin-bottom:12px;overflow:hidden;border:1px solid var(--line)}
+.lg h2{font-size:13px;font-weight:600;color:var(--mut);margin:0;padding:10px 14px;border-bottom:1px solid var(--line)}
+.m{display:grid;grid-template-columns:46px 1fr 28px;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;color:inherit;font:inherit;cursor:pointer}
+.m:last-child{border-bottom:0}
+.t{font-size:12px;color:var(--mut);text-align:center}
+.t.live{color:var(--live);font-weight:800}
+.tm{display:flex;flex-direction:column;gap:2px}
+.tm div,.sc div{display:flex;justify-content:space-between;font-weight:600}
+.sc{display:flex;flex-direction:column;gap:2px;text-align:right;font-weight:800}
+.sc .l{color:var(--live)}
+.dim{color:var(--mut);font-weight:400}
+.back{background:none;border:0;color:var(--acc);font:600 14px inherit;font-family:inherit;padding:4px 0 10px;cursor:pointer}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center}
+.hero .row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.hero b{font-size:15px}
+.hero .big{font-size:34px;font-weight:800;letter-spacing:1px}
+.hero .st{margin-top:6px;font-size:13px;color:var(--mut)}
+.hero .st.live{color:var(--live);font-weight:800}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:6px 14px 12px}
+.sec h3{font-size:13px;color:var(--mut);font-weight:600;margin:10px 0}
+.ev{display:grid;grid-template-columns:36px 1fr;padding:5px 0;font-size:14px}
+.ev span{color:var(--mut)}
+.st-r{margin:10px 0}
+.st-r .h{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+.bar{display:flex;gap:3px;height:6px}
+.bar i{display:block;border-radius:3px;background:var(--bar2)}
+.bar i.a{background:var(--bar)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:center;padding:8px 4px}
+td{padding:9px 4px;text-align:center;border-top:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td:last-child{font-weight:800}
+.wrap{overflow-x:auto}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+.seg{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.seg button{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+.win{font-weight:800}
+.chp{width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:800;color:#fff;display:grid;place-items:center}
+.chp.W{background:var(--acc)}.chp.D{background:var(--mut)}.chp.L{background:var(--live)}
+.ft{display:flex;gap:6px;margin:6px 0}
+.ft button{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 4px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.ft button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.fl{display:grid;grid-template-columns:24px 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.fl small{color:var(--mut);margin-left:4px}.fl .k{font-size:12px;color:var(--mut);min-width:64px;text-align:right}
+.day{font-size:14px;font-weight:800;margin:16px 4px 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1><i></i>ქულა</h1>
+  <nav role="tablist" id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+const tabs=[["all","ყველა"],["live","ლაივი"],["ft","დასრულებული"],["tbl","ცხრილი"]];
+let M=[],L={},T={},D={},tab="all",open=null,lg=null,err=false;
+const $=s=>document.querySelector(s),app=$("#app"),nav=$("#nav");
+const api=p=>fetch("/api"+p).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+
+async function load(){
+  try{const d=await api("/matches");M=d.matches;L=d.leagues;lg=lg||Object.keys(L)[0];err=false}catch{err=true}
+  render();
+}
+async function loadDetail(id){
+  const old=D[id]?.form;
+  try{D[id]={...await api("/matches/"+id),form:old}}catch{D[id]={ev:[],x:[],form:old}}
+  if(open===id)render();
+  if(!old){
+    let F;try{F=await api("/matches/"+id+"/form")}catch{F={}}
+    D[id].form=F;if(open===id)render();
+  }
+}
+async function loadTable(){
+  if(!lg||T[lg])return;
+  try{T[lg]=await api("/standings/"+lg)}catch{T[lg]=[]}
+  if(tab==="tbl"&&!open)render();
+}
+
+function drawNav(){
+  nav.innerHTML=tabs.map(([k,n])=>`<button role="tab" aria-selected="${tab===k&&!open}" data-k="${k}">${n}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;open=null;render();if(tab==="tbl")loadTable()});
+}
+function row(m){
+  const live=m.st==="live",sc=m.s||["",""];
+  return `<button class="m" data-id="${m.id}"><div class="t ${live?"live":""}">${m.min}</div>
+  <div class="tm"><div>${m.h}</div><div>${m.a}</div></div>
+  <div class="sc ${live?"l":""}"><div>${sc[0]}</div><div>${sc[1]}</div></div></button>`;
+}
+function list(){
+  if(err)return `<p class="empty">მონაცემები ვერ ჩაიტვირთა. სცადე მოგვიანებით.</p>`;
+  const f=M.filter(m=>tab==="all"||m.st===tab);
+  if(!f.length)return `<p class="empty">ამ ეტაპზე მატჩები არ არის.</p>`;
+  const days=[...new Set(f.map(m=>m.d||""))];
+  return days.map(d=>(d?`<h2 class="day">${d}</h2>`:"")+Object.keys(L).map(k=>{
+    const g=f.filter(m=>m.l===k&&(m.d||"")===d);if(!g.length)return "";
+    return `<section class="lg"><h2>${L[k]}</h2>${g.map(row).join("")}</section>`;
+  }).join("")).join("");
+}
+const av=(r,f)=>r.length?r.reduce((s,x)=>s+f(x),0)/r.length:0,pc=(r,f)=>r.length?100*r.filter(f).length/r.length:0;
+const FM=[["გატანილი გოლი",r=>av(r,x=>x.gf),0,2],["გაშვებული გოლი",r=>av(r,x=>x.ga),1,2],
+ ["კუთხური (იღებს)",r=>av(r,x=>x.cf),0,1],["კუთხურს აწვდის",r=>av(r,x=>x.ca),1,1],["კუთხური სულ მატჩში",r=>av(r,x=>x.cf+x.ca),null,1],
+ ["დარტყმა",r=>av(r,x=>x.sf),0,1],["მოწინაღმდეგის დარტყმა",r=>av(r,x=>x.sa),1,1],
+ ["მშრალი მატჩები %",r=>pc(r,x=>x.ga===0),0,0],["ორივემ გაიტანა %",r=>pc(r,x=>x.gf>0&&x.ga>0),null,0]];
+let ftm="home";
+const rs=x=>x.gf>x.ga?"W":x.gf<x.ga?"L":"D";
+function formSec(d){
+  const F=d&&d.form;
+  if(!F)return `<div class="sec"><h3>გუნდების ფორმა</h3><p class="dim">იტვირთება…</p></div>`;
+  if(!F.home||!F.home.m.length||!F.away.m.length)return "";
+  const A=F.home.m,B=F.away.m;
+  const rows=FM.map(([t,fn,low,dp])=>{const x=fn(A),y=fn(B),b=low===null||x===y?0:(low?x<y:x>y)?1:2;
+    return `<div class="st-r"><div class="h"><span class="${b===1?"win":""}">${x.toFixed(dp)}</span><span class="dim">${t}</span><span class="${b===2?"win":""}">${y.toFixed(dp)}</span></div>
+    <div class="bar"><i class="${b===1?"a":""}" style="flex:${x||.01}"></i><i class="${b===2?"a":""}" style="flex:${y||.01}"></i></div></div>`}).join("");
+  const list=F[ftm].m.map(x=>`<div class="fl"><span class="chp ${rs(x)}">${{W:"მ",D:"ფ",L:"დ"}[rs(x)]}</span><div>${x.opp}<small>${x.ha==="H"?"სახლში":"გასვლა"}</small></div>
+    <b>${x.ha==="H"?x.gf+":"+x.ga:x.ga+":"+x.gf}</b><span class="k">კუთხ. ${x.cf}–${x.ca}</span></div>`).join("");
+  return `<div class="sec"><h3>ბოლო ${Math.max(A.length,B.length)} მატჩის საშუალო · ${F.home.name} / ${F.away.name}</h3>${rows}</div>
+  <div class="sec"><h3>შეხვედრები</h3><div class="ft"><button data-ft="home" aria-pressed="${ftm==="home"}">${F.home.name}</button><button data-ft="away" aria-pressed="${ftm==="away"}">${F.away.name}</button></div>${list}</div>`;
+}
+function detail(m){
+  const d=D[m.id];
+  const sc=m.s?`${m.s[0]} : ${m.s[1]}`:"– : –";
+  const stx=m.st==="live"?m.min:m.st==="ft"?"დასრულდა":"დაწყება "+m.min;
+  let ev,x;
+  if(!d){ev=x=`<p class="dim">იტვირთება…</p>`}
+  else{
+    ev=d.ev.length?d.ev.map(e=>`<div class="ev"><span>${e[0]}</span><div>${e[1]}</div></div>`).join(""):`<p class="dim">მოვლენები ჯერ არ არის.</p>`;
+    x=d.x.length?d.x.map(r=>`<div class="st-r"><div class="h"><span>${r[1]}</span><span class="dim">${r[0]}</span><span>${r[2]}</span></div>
+      <div class="bar"><i class="${r[1]>=r[2]?"a":""}" style="flex:${r[1]||.01}"></i><i class="${r[2]>r[1]?"a":""}" style="flex:${r[2]||.01}"></i></div></div>`).join(""):`<p class="dim">სტატისტიკა ჯერ არ არის.</p>`;
+  }
+  return `<button class="back" id="bk">‹ უკან</button>
+  <div class="hero"><div class="row"><b>${m.h}</b><span class="big">${sc}</span><b>${m.a}</b></div><div class="st ${m.st==="live"?"live":""}">${stx}</div></div>
+  <div class="sec"><h3>მოვლენები</h3>${ev}</div><div class="sec"><h3>სტატისტიკა</h3>${x}</div>${formSec(d)}`;
+}
+function table(){
+  const seg=`<div class="seg">${Object.keys(L).map(k=>`<button data-lg="${k}" aria-pressed="${lg===k}">${L[k].split(" · ")[0]}</button>`).join("")}</div>`;
+  const rows=T[lg];
+  if(!rows)return seg+`<p class="empty">იტვირთება…</p>`;
+  if(!rows.length)return seg+`<p class="empty">ცხრილი ვერ მოიძებნა.</p>`;
+  let prev=0;
+  const r=rows.map(t=>{
+    const gap=t[0]!==prev+1?`<tr><td colspan="8" class="dim" style="font-size:12px">⋯ მონაცემი ვერ მოიძებნა</td></tr>`:"";
+    prev=t[0];
+    return gap+`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td>${t[5]}</td><td>${t[6]>0?"+"+t[6]:t[6]}</td><td>${t[7]}</td></tr>`}).join("");
+  return seg+`<div class="lg"><div class="wrap"><table><thead><tr><th>#</th><th>გუნდი</th><th>თ</th><th>მ</th><th>ფ</th><th>დ</th><th>+/-</th><th>ქ</th></tr></thead><tbody>${r}</tbody></table></div></div>`;
+}
+function render(){
+  drawNav();
+  if(open){
+    const m=M.find(x=>x.id===open);
+    if(!m){open=null;return render()}
+    app.innerHTML=detail(m);$("#bk").onclick=()=>{open=null;render()};
+    app.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{ftm=b.dataset.ft;render()});return;
+  }
+  app.innerHTML=tab==="tbl"?table():list();
+  app.querySelectorAll(".m").forEach(b=>b.onclick=()=>{open=+b.dataset.id;scrollTo(0,0);render();loadDetail(open)});
+  app.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{lg=b.dataset.lg;render();loadTable()});
+}
+
+// ლაივ განახლებები სერვერიდან
+new EventSource("/api/stream").onmessage=e=>{
+  JSON.parse(e.data).forEach(u=>{const i=M.findIndex(m=>m.id===u.id);if(i>-1)M[i]={...M[i],...u}});
+  if(open&&M.find(m=>m.id===open)?.st==="live")loadDetail(open);
+  else if(tab!=="tbl")render();
+};
+setInterval(load,60000); // მატჩის დასრულება/დაწყების სინქრონიზაცია
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+load();
+</script>
+</body>
+</html>
