@@ -9,12 +9,12 @@ const POLL_MS = (Number(process.env.POLL_SECONDS) || 30) * 1000;
 
 // ლიგის ID-ები გადაამოწმე API-Football დოკუმენტაციაში (/leagues?search=...)
 const LEAGUES = [
-  { id: 39, name: "პრემიერ ლიგა · ინგლისი", season: 2026 },
-  { id: 140, name: "ლა ლიგა · ესპანეთი", season: 2026 },
-  { id: 135, name: "სერია A · იტალია", season: 2026 },
-  { id: 78, name: "ბუნდესლიგა · გერმანია", season: 2026 },
-  { id: 61, name: "ლიგა 1 · საფრანგეთი", season: 2026 },
-  { id: 326, name: "ეროვნული ლიგა · საქართველო", season: 2026 },
+  { id: 39, name: "პრემიერ ლიგა · ინგლისი", season: 2025 },
+  { id: 140, name: "ლა ლიგა · ესპანეთი", season: 2025 },
+  { id: 135, name: "სერია A · იტალია", season: 2025 },
+  { id: 78, name: "ბუნდესლიგა · გერმანია", season: 2025 },
+  { id: 61, name: "ლიგა 1 · საფრანგეთი", season: 2025 },
+  { id: 326, name: "ეროვნული ლიგა · საქართველო", season: 2025 },
 ];
 const byId = Object.fromEntries(LEAGUES.map((l) => [l.id, l]));
 
